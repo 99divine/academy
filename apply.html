@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#141310">
+<meta name="theme-color" content="#141517">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>受講申込 | 99DIVINE ACADEMY</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141310'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='42' fill='%23d9a425'%3E9%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
 <style>
-:root{--gold:#d9a425;--bright:#f2bd3c;--muted:#c7c4bb;--border:#ffffff23;color-scheme:dark}
+:root{--gold:#d9a425;--bright:#efbd46;--muted:#b9bac0;--border:#ffffff28;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;color:#f6f4ed;background:radial-gradient(ellipse at 17% 21%,#262119 0,#171612 52%,#141310 95%) fixed;min-height:100vh;font:500 16px/1.7 'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif}
+body{margin:0;color:#f9f9f9;background:#141517;min-height:100vh;font:500 16px/1.52 'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif}
 :lang(ko){word-break:keep-all}
 html:lang(ko) body{font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif}
 a,button,input,select,textarea{font:inherit;color:inherit}
@@ -20,77 +20,102 @@ button,a,select,summary,input[type=checkbox],input[type=radio]{cursor:pointer;to
 a{color:var(--bright);text-underline-offset:4px}
 button{border:0;background:none;padding:0;font-weight:700}
 button:disabled{cursor:progress;opacity:.7}
-:focus-visible{outline:2px solid var(--bright);outline-offset:4px}
+:focus-visible{outline:2px solid var(--bright);outline-offset:3px}
 [hidden]{display:none!important}
 h1,h2,h3,p,fieldset,dl,dd,legend{padding:0;margin:0}
 button,legend,label,select,p,dd,small,h1,h2,h3{overflow-wrap:anywhere}
 .row{display:flex;align-items:center;justify-content:space-between}
-.bc,.label{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;line-height:1.18;letter-spacing:.04em}
-header{background:#171612db;border-bottom:1px solid var(--border)}
-nav{margin:auto;max-width:1140px;padding:0 32px;min-height:68px}
-.brand{font-size:24px;color:inherit;text-decoration:none}
+.bc,.label,.step,.brand{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;line-height:1.16;letter-spacing:.02em}
+header{background:#131416;border-bottom:1px solid var(--border)}
+nav{margin:auto;max-width:1200px;padding:0 4%;min-height:62px}
+.brand{font-size:25px;color:inherit;text-decoration:none}
 .gold,.label{color:var(--gold)}
-nav .links{display:flex;font-size:14px;align-items:center;color:#e6e1d5}
+nav .links{display:flex;font-size:14px;align-items:center;color:#e6e6e6}
 .links a{margin-right:25px;text-decoration:none;color:inherit}
 .links a:hover{color:var(--bright)}
-.links button{min-width:41px;min-height:37px;border-radius:5px}
+.links button{min-width:41px;min-height:36px}
 .links [aria-pressed=true]{background:var(--gold);color:#141310}
-.wrap{display:grid;max-width:1140px;margin:auto;grid-template-columns:minmax(0,445px) minmax(0,548px);grid-gap:5%;justify-content:space-between;padding:58px 32px 65px;align-items:start}
-#intro{padding-top:15px;min-width:0}
-.label{display:flex;align-items:center;letter-spacing:.13em;font-size:16px}
-.label:before{content:"";width:27px;height:1px;margin-right:10px;background:var(--gold)}
-h1{font-size:clamp(32px,3.35vw,43px);line-height:1.42;letter-spacing:-.044em;margin:18px 0 16px}
-#pitch{line-height:1.94;color:var(--muted)}
-.price{display:flex;align-items:baseline;flex-wrap:wrap;margin:24px 0 15px;color:#f0be49}
+.wrap{display:grid;max-width:1200px;margin:auto;grid-template-columns:minmax(0,40%) minmax(0,58%);grid-gap:2%;padding:36px 4% 52px;align-items:start}
+#intro{grid-row:1;grid-column:1;padding-top:15px;min-width:0;padding-right:5%}
+.label{letter-spacing:.08em;font-size:18px}
+h1{font-size:clamp(27px,3.12vw,40px);line-height:1.43;letter-spacing:-.05em;margin:22px 0 20px}
+#pitch{line-height:1.8;color:var(--muted)}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;margin:22px 0 15px;color:var(--bright)}
 .price strong{margin-right:15px}
-.price b{font-size:43px;color:#fff;letter-spacing:0;margin-right:4px}
+.price b{font-size:47px;color:#fff;letter-spacing:0;margin-right:4px}
 .price small{font-size:13px;color:var(--muted);margin-left:5px}
-.times{display:grid;grid-template-columns:1fr 1.38fr 1.14fr;grid-gap:5px;margin:28px 0 16px}
-.times>div{font-weight:700;font-size:14px;border-top:4px solid var(--gold);padding:13px 0}
-.times b{display:block;font-size:31px;margin-bottom:5px}
-.times i{font-size:12px;color:var(--gold);font-style:normal;margin-left:5px}
-small,.muted,#intro .note,details{font-size:13px;line-height:1.8;color:var(--muted)}
-#intro p.note{margin-top:13px}
+.times{margin:23px 0 12px;padding:18px 0 0;border-top:1px solid var(--border)}
+.times>div{display:grid;grid-template-columns:84px auto;align-items:center;margin:12px 0}
+.times b{font-size:28px;color:var(--gold)}
+.times i{font-size:13px;margin-left:6px;font-style:normal}
+small,.muted,#intro .note,details{font-size:13px;line-height:1.58;color:var(--muted)}
+#intro p.note{margin-top:25px;font-size:15px}
 summary,.link{color:var(--bright);font-weight:700;font-size:14px}
 details{margin-top:14px}
 details p{margin-top:7px}
-.card{min-width:0;background:#24221e;padding:30px 32px 26px;border:1px solid var(--border);border-radius:12px;box-shadow:0 14px 52px #0002}
-h2{font-size:22px;letter-spacing:-.025em;line-height:1.4;outline:0;scroll-margin-top:28px}
-.step{font:700 13px/1.2 Arial,sans-serif;color:#b7b3a9;flex-shrink:0;margin-left:10px}
-.step b{color:var(--bright)}
-#summary{margin:19px 0;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-h3{font-size:17px}
-#summary .link{text-decoration:underline;text-underline-offset:5px;min-height:44px;margin-left:14px;flex-shrink:0}
-#settings{padding-bottom:17px;border-bottom:1px solid var(--border)}
+#formArea{min-width:0;grid-row:1;grid-column:2}
+.card{background:#202124;padding:25px 35px 22px;border:1px solid #393a3d}
+h2{font-size:25px;letter-spacing:-.025em;line-height:1.35;outline:0;scroll-margin-top:18px}
+.step{font-size:18px;color:var(--gold);flex-shrink:0;margin-left:8px;word-spacing:4px}
+#summary{padding:9px 0 13px;border-bottom:1px solid var(--border);gap:6px}
+h3{font-size:16px}
+#summary h3{font-size:15px;color:var(--bright)}
+#summary h3>span{display:inline-block}
+#duration:not(:empty)::before,#summaryFee::before{content:"·";margin:0 6px}
+#summary p{margin-top:4px}
+#summary .link{text-decoration:underline;text-underline-offset:4px;min-height:42px;flex-shrink:0;font-size:13px}
+#settings{padding:12px 0;border-bottom:1px solid var(--border)}
 #settings label:first-child{margin-top:0}
-label,fieldset{font-size:14px;display:block;margin-top:17px;font-weight:700;border:none;min-width:0}
+label,fieldset,.schedule,.topic-head{font-size:14px;display:block;margin-top:16px;font-weight:700;border:none;min-width:0}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column-gap:14px;align-items:end}
+.split.identity{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
 legend{display:block}
-em{font-size:12px;font-style:normal;font-weight:500;margin-left:10px;color:#eec45f}
-input:not([type=checkbox]):not([type=radio]),textarea,select{border:1px solid #686257;background:#181713;width:100%;border-radius:6px;color:#f8f5ee;min-height:47px;margin-top:7px;padding:10px 12px;font-weight:500;line-height:1.5;font-size:16px}
+em{font-size:12px;font-style:normal;font-weight:500;margin-left:10px;color:var(--bright)}
+input:not([type=checkbox]):not([type=radio]),textarea,select,.picker{display:block;border:1px solid #606266;background:#141517;width:100%;min-width:0;border-radius:0;color:#f8f8f8;min-height:45px;margin-top:6px;padding:9px 11px;font-weight:500;line-height:1.42;font-size:16px}
 textarea{resize:vertical;vertical-align:top}
-::placeholder{color:#a8a294}
-.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:8px;margin-top:7px}
+::placeholder{color:#abaeb4}
+.topic-head{display:flex;align-items:baseline;flex-wrap:wrap}
+.topic-head label{font-size:16px;margin-top:0}
+.topic-head small{font-weight:500}
+.options,.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:5px;margin-top:6px}
+.topics{grid-template-columns:1.2fr .9fr 1.15fr}
 #role{grid-template-columns:repeat(3,minmax(0,1fr))}
 #days{grid-template-columns:repeat(4,minmax(0,1fr))}
 .options label{position:relative;margin:0;cursor:pointer;display:flex}
 .options input{position:absolute;opacity:0;width:100%;height:100%;margin:0}
-.options span{display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;padding:7px 4px;min-height:45px;border:1px solid #6d6659;color:#eeeae1;border-radius:6px;width:100%;line-height:1.4}
-.options input:checked+span{border-color:var(--gold);background:#3a301b;color:#f6c858}
-.options input:checked+span:before{content:"✓";margin-right:4px}
+.options span,.topics button{display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;padding:6px 2px;min-height:44px;border:1px solid #55575d;color:#e4e4e8;background:#1b1c1f;width:100%;line-height:1.35}
+.options input:checked+span,.topics [aria-pressed=true]{border-color:var(--gold);background:#332a1a;color:#f7c85b;box-shadow:inset 0 -2px var(--gold)}
+.options input[type=checkbox]:checked+span:before{content:"✓";margin-right:4px}
 .options input:focus-visible+span{outline:2px solid var(--bright);outline-offset:2px}
-.options label:hover span{border-color:var(--gold)}
-#days label:last-child{grid-column:1/-1}
-#goals label:last-child{grid-column:1/-1}
-#teamInfo{margin-top:15px}
-#teamInfo>div{display:grid;grid-template-columns:1fr 33%;grid-gap:10px}
-#teamInfo label{margin-top:6px}
-#consult{color:var(--bright);font-size:13px;min-height:36px;text-decoration:underline;text-underline-offset:4px}
-#extra{margin-top:16px}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;padding:13px 16px;font-weight:700;background:var(--gold);color:#13120f;margin:23px 0 10px;min-height:51px;border-radius:6px;text-decoration:none}
+.options label:hover span,.topics button:hover,.picker:hover{border-color:var(--gold)}
+#days label:last-child,#goals label:last-child{grid-column:1/-1}
+#teamInfo{margin-top:12px}
+#teamInfo>div{display:grid;grid-template-columns:1fr 33%;grid-gap:10px;align-items:end}
+#teamInfo label{margin-top:5px}
+#consult{color:var(--bright);font-size:13px;min-height:40px;text-decoration:underline;text-underline-offset:4px}
+.picker,#purposeButton{display:flex;align-items:center;text-align:left}
+.picker{justify-content:space-between}
+.picker span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.picker::after,#purposeButton::after{content:"";width:7px;height:7px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);margin:-3px 4px 0 9px;flex-shrink:0}
+.picker[aria-expanded=true]::after,#purposeButton[aria-expanded=true]::after{transform:rotate(225deg);margin-top:3px}
+#purposeButton{min-height:38px;width:100%;margin-top:6px;font-size:14px}
+#purposeButton>span:first-child{flex-shrink:0}
+#purposeValue{margin-left:12px;color:var(--bright)}
+.fold{padding:10px;border-left:2px solid var(--gold);background:#17181a;margin-top:6px}
+.fold fieldset{margin:0}
+#extra{margin-top:0}
+#extra summary{color:#d1d2d6;list-style:none;padding:9px 0}
+#extra summary::-webkit-details-marker{display:none}
+#extra summary::before{content:"＋";margin-right:6px}
+#extra[open] summary::before{content:"−"}
+#previewLink{display:inline-flex;align-items:center;color:var(--bright);font-size:14px;min-height:38px;font-weight:700;text-decoration:none}
+#previewLink:hover{text-decoration:underline}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;padding:13px 16px;font-weight:700;background:var(--gold);color:#13120f;margin:12px 0 8px;min-height:51px;text-decoration:none}
 .btn:hover{background:#e5b136}
 .btn:after{content:"→";font-size:19px;line-height:1;margin-left:16px}
 .center{text-align:center}
-#review dl{margin:12px 0}
+#review dl{display:grid;margin:12px 0;grid-template-columns:repeat(2,minmax(0,1fr));grid-column-gap:15px}
+#review .full{grid-column:1/-1}
 #review dl>div{border-bottom:1px solid var(--border);padding:11px 0}
 dt{color:var(--muted);font-size:13px}
 dd{font-size:15px;font-weight:700;white-space:pre-wrap}
@@ -106,39 +131,81 @@ dd{font-size:15px;font-weight:700;white-space:pre-wrap}
 #success h2{margin-top:12px}
 #fallback{font-size:13px;margin:20px auto 0;text-align:center;color:var(--muted)}
 #fallback a{display:inline-block}
-@media(min-width:881px) and (min-height:760px){#intro{position:sticky;top:18px}#intro:focus-within{position:static}}
-@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,40%) minmax(0,55%)}.card{padding:24px}}
+@media(max-width:1110px){
+.wrap{grid-template-columns:minmax(0,38%) minmax(0,60%);padding-top:26px}
+.card{padding:22px}
+}
 @media(max-width:880px){
-.wrap{display:block;max-width:615px;padding:28px 17px 40px}
-nav{padding:0 19px;min-height:59px}
-.brand{font-size:20px}
+.wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:580px;padding:17px 20px 40px}
+nav{padding:0 17px;min-height:54px}
+.brand{font-size:21px}
 .links a{display:none}
 nav .links{font-size:12px}
-#intro{padding:0 4px 22px}
-.label{font-size:14px}
+.card{background:none;border:0;padding:0}
+h2{font-size:23px}
+h3{font-size:16px}
+#summary{padding:7px 0 11px}
+#summary p{margin-top:5px}
+#summary h3{font-size:14px}
+#summary .link{font-size:12px}
+.step{font-size:16px;word-spacing:2px}
+label,fieldset,.schedule,.topic-head{margin-top:13px}
+.split{grid-column-gap:12px}
+.options,.topics{grid-gap:4px}
+.options span,.topics button{font-size:13px}
+#language span,#role span{font-size:clamp(12px,3.25vw,14px)}
+.topic-head small{font-size:12px}
+#purposeButton,#previewLink,#extra summary{font-size:13px}
+#purposeButton{margin-top:5px}
+#extra summary{padding:7px 0}
+.btn{margin-top:9px;font-size:16px}
+#fallback{margin-top:17px}
+#intro{padding:22px 0 0;margin-top:24px;border-top:1px solid var(--border)}
+.label{font-size:15px}
 h1{font-size:clamp(22px,6.15vw,31px);margin:10px 0 7px}
 h1 br{display:none}
 #pitch{font-size:14px;line-height:1.75}
 .price{margin:10px 0 4px;font-size:14px}
 .price b{font-size:31px}
 .price strong{margin-right:10px}
-.times{margin:16px 0 5px}
+.times{margin:16px 0 5px;padding-top:14px}
 .times b{font-size:23px}
-.times>div{font-size:12px;padding:9px 0}
+.times>div{font-size:14px;margin:8px 0;grid-template-columns:70px auto}
 .times i{font-size:11px}
-#intro p.note,#intro details{margin-top:9px;font-size:12px}
+#intro p.note,#intro details{margin-top:12px;font-size:13px}
 #intro summary{font-size:13px}
-.card{padding:22px 17px}
-h2{font-size:19px}
-h3{font-size:16px}
-label,fieldset{margin-top:15px}
-#summary{padding:13px 0;margin:14px 0}
-#summary small{font-size:12px}
-.options{grid-gap:6px}
-.options span,.link,label,fieldset{font-size:13px}
-.btn{font-size:15px}
 }
-@media(max-width:355px){.wrap{padding:20px 10px 28px}.card{padding:18px 12px}.options span{font-size:12px}h2{font-size:17px}.brand{font-size:18px}.step{font-size:12px}.times>div{font-size:11px}#summary .link{margin-left:6px}}
+@media(max-width:440px){
+#coach,.picker{padding:9px 8px}
+#coach{font-size:16px}
+.picker{font-size:14px}
+.topics button{font-size:clamp(12px,3.24vw,14px);letter-spacing:-.03em}
+}
+@media(max-width:374px){
+.wrap{padding:16px 12px 28px}
+nav{padding:0 12px}
+.brand{font-size:17px;letter-spacing:0}
+.links button{min-width:35px}
+.split{grid-column-gap:8px}
+.options span{font-size:12px}
+h2{font-size:20px}
+.step{font-size:14px}
+#summary h3{font-size:13px}
+#summary p{font-size:12px}
+#duration:not(:empty)::before,#summaryFee::before{margin:0 4px}
+#summary .link{font-size:11px}
+.topic-head small{font-size:11px}
+#role span,#language span{font-size:12px;letter-spacing:-.08em;padding:5px 0}
+.options,.topics{grid-gap:3px}
+label,fieldset,.schedule{font-size:13px}
+.picker{font-size:13px;padding:8px 5px}
+#coach{padding:8px 2px}
+}
+@media(max-width:340px){
+.identity.split{grid-template-columns:minmax(0,1.8fr) minmax(0,3fr)}
+#role span,#language span{font-size:11.5px}
+.topics button{font-size:11.5px}
+}
 </style>
 </head>
 <body>
@@ -148,48 +215,65 @@ label,fieldset{margin-top:15px}
 <button type="button" id="jp" aria-label="日本語" lang="ja">JP</button><button type="button" id="kr" aria-label="한국어" lang="ko">KR</button></div>
 </nav></header>
 <main class="wrap" id="application" hidden>
-<section id="intro">
-<div class="label" id="label"></div><h1 id="headline"></h1>
-<p id="pitch"></p>
-<div class="price"><strong id="priceType"></strong><b class="bc" id="fee"></b><span data-ja="円" data-ko="엔">円</span><small id="unit"></small></div>
-<div id="diagnosis">
-<div class="times">
-<div><b class="bc">05<i>MIN</i></b><span data-ja="目標の確認" data-ko="목표 확인">目標の確認</span></div>
-<div><b class="bc">20<i>MIN</i></b><span data-ja="課題の整理" data-ko="핵심 과제 진단">課題の整理</span></div>
-<div><b class="bc">05<i>MIN</i></b><span data-ja="次の練習を整理" data-ko="다음 연습 정리">次の練習を整理</span></div>
-</div>
-<details><summary><span data-ja="診断料の充当について" data-ko="진단료 차감 조건">診断料の充当について</span></summary><p><span data-ja="診断完了日から30日以内に、同じ受講者・チームが同じ種類の対象プランをお支払いください。対象は個人4回・12回、チーム4回・8回です。診断は別枠の30分で、通常プランの回数は減りません。" data-ko="진단 완료일부터 30일 이내에 같은 수강생·팀이 같은 유형의 대상 플랜을 결제하면 적용됩니다. 대상은 개인 4·12회, 팀 4·8회입니다. 진단은 별도 30분이며 정규 플랜의 회차를 차감하지 않습니다.">診断完了日から30日以内に、同じ受講者・チームが同じ種類の対象プランをお支払いください。対象は個人4回・12回、チーム4回・8回です。診断は別枠の30分で、通常プランの回数は減りません。</span></p><p><span data-ja="1回プラン・ロール別グループは対象外です。診断料の充当特典は、現金化・譲渡・別のキャンペーンとの併用ができません。掲載済みのセット料金・割引はそのまま適用されます。" data-ko="단회 플랜·롤별 그룹에는 적용되지 않습니다. 진단비 차감 혜택의 현금화·양도 및 별도 프로모션과의 중복 적용은 불가합니다. 기존에 표시된 패키지 요금·할인은 유지됩니다.">1回プラン・ロール別グループは対象外です。診断料の充当特典は、現金化・譲渡・別のキャンペーンとの併用ができません。掲載済みのセット料金・割引はそのまま適用されます。</span></p></details>
-</div>
-<p class="note"><span data-ja="Discordでのオンライン授業です。お申し込み後48時間以内にスタッフからご連絡します。担当コーチと日程はご相談のうえ決定します。" data-ko="Discord에서 진행하는 온라인 수업입니다. 신청 후 48시간 이내에 스태프가 연락드리며, 코치와 일정은 상담 후 확정됩니다.">Discordでのオンライン授業です。お申し込み後48時間以内にスタッフからご連絡します。担当コーチと日程はご相談のうえ決定します。</span></p>
-</section>
-<div>
+<div id="formArea">
 <div class="card">
 <form id="entry" method="post" autocomplete="off">
-<div class="row"><h2 tabindex="-1" id="entryTitle"></h2><div class="step"><b>01</b>　/　02</div></div>
+<div class="row"><h2 tabindex="-1" id="entryTitle"></h2><div class="step"><b>01</b> / 02</div></div>
 <div class="row" id="summary">
-<div><h3><span id="chosen"></span> <span class="gold" id="duration"></span></h3><small><span data-ja="希望コーチ" data-ko="희망 코치">希望コーチ</span>　<span id="coachName"></span></small></div>
-<button type="button" class="link" id="change" aria-controls="settings" aria-expanded="false"><span data-ja="変更する" data-ko="변경하기">変更する</span></button>
+<div>
+<h3><span id="chosen"></span><span id="duration"></span><span id="summaryFee"></span></h3>
+<p class="muted" data-ja="48時間以内にDiscordでご連絡します。" data-ko="48시간 이내에 Discord로 연락드립니다.">48時間以内にDiscordでご連絡します。</p>
+</div>
+<button type="button" class="link" id="change" aria-controls="settings" aria-expanded="false">プラン変更</button>
 </div>
 <div id="settings" hidden>
 <label><span data-ja="希望プラン" data-ko="희망 플랜">希望プラン</span><select id="plan"></select></label>
-<label><span data-ja="希望コーチ" data-ko="희망 코치">希望コーチ</span><select id="coach"></select></label>
 </div>
-<fieldset><legend><span data-ja="受講言語" data-ko="수업 언어">受講言語</span></legend><div class="options" id="language"></div></fieldset>
-<label><span data-ja="ゲーム内ネーム／BattleTag" data-ko="게임 내 닉네임 / 배틀태그">ゲーム内ネーム／BattleTag</span><em><span data-ja="必須" data-ko="필수">必須</span></em><input id="game" required maxlength="64" spellcheck="false" autocapitalize="none"></label>
-<label><span data-ja="Discordユーザー名" data-ko="Discord 사용자명">Discordユーザー名</span><em><span data-ja="必須" data-ko="필수">必須</span></em><input id="discord" required maxlength="64" spellcheck="false" autocapitalize="none"></label>
+<div class="split">
+<label><span data-ja="ゲーム内ネーム" data-ko="게임 내 닉네임">ゲーム内ネーム</span><input id="game" required maxlength="64" spellcheck="false" autocapitalize="none"></label>
+<label><span data-ja="Discordユーザー名" data-ko="Discord 사용자명">Discordユーザー名</span><input id="discord" required maxlength="64" spellcheck="false" autocapitalize="none"></label>
+</div>
 <div id="teamInfo" hidden>
 <small><span data-ja="チーム代表者の方がご入力ください。" data-ko="팀 대표자 한 분이 입력해 주세요.">チーム代表者の方がご入力ください。</span></small>
 <div><label><span data-ja="チーム名" data-ko="팀명">チーム名</span><input id="team" maxlength="80"></label>
 <label><span data-ja="参加予定人数" data-ko="참가 인원">参加予定人数</span><input id="count" type="text" inputmode="numeric" maxlength="2" pattern="[1-9][0-9]?"></label></div></div>
-<fieldset><legend><span data-ja="メインロール" data-ko="주 포지션">メインロール</span><em><span data-ja="必須" data-ko="필수">必須</span></em></legend><div class="options" id="role"></div></fieldset>
-<fieldset><legend><span data-ja="受講の目的" data-ko="수강 목적">受講の目的</span><em><span data-ja="必須・複数選択可" data-ko="필수·복수 선택 가능">必須・複数選択可</span></em></legend><div class="options" id="goals"></div></fieldset>
-<label><span data-ja="相談したいこと・受講の目標" data-ko="상담할 내용 또는 수강 목표">相談したいこと・受講の目標</span><em><span data-ja="必須" data-ko="필수">必須</span></em><textarea id="goal" required rows="2" maxlength="800"></textarea></label>
-<fieldset><legend><span data-ja="受講しやすい曜日" data-ko="수강 가능한 요일">受講しやすい曜日</span><em><span data-ja="必須・複数選択可" data-ko="필수·복수 선택 가능">必須・複数選択可</span></em></legend><div class="options" id="days"></div></fieldset>
+<div class="row topic-head">
+<label for="goal" data-ja="相談したいこと" data-ko="상담하고 싶은 내용">相談したいこと</label>
+<small id="hint" aria-live="polite"></small>
+</div>
+<div class="topics" role="group" aria-labelledby="hint">
+<button type="button" id="timing" data-ja="仕掛ける瞬間" data-ko="진입 타이밍">仕掛ける瞬間</button>
+<button type="button" id="position" data-ja="ポジション" data-ko="포지셔닝">ポジション</button>
+<button type="button" id="unsure" data-ja="コーチと決めたい" data-ko="코치와 정하기">コーチと決めたい</button>
+</div>
+<textarea id="goal" aria-describedby="hint" required rows="2" maxlength="800"></textarea>
+<div class="split identity">
+<fieldset><legend data-ja="受講言語" data-ko="수업 언어">受講言語</legend><div class="options" id="language"></div></fieldset>
+<fieldset><legend data-ja="メインロール" data-ko="주 포지션">メインロール</legend><div class="options" id="role"></div></fieldset>
+</div>
+<div class="split">
+<div class="schedule">
+<span id="scheduleLabel" data-ja="希望日時" data-ko="희망 일정">希望日時</span>
+<button type="button" id="scheduleButton" class="picker" aria-expanded="false" aria-labelledby="scheduleLabel scheduleValue" aria-controls="scheduleDetails"><span id="scheduleValue"></span></button>
+</div>
+<label><span data-ja="希望コーチ" data-ko="희망 코치">希望コーチ</span><select id="coach"></select></label>
+</div>
+<div id="scheduleDetails" class="fold" hidden>
+<fieldset><legend><span data-ja="受講しやすい曜日" data-ko="수강 가능한 요일">受講しやすい曜日</span><em data-ja="複数選択可" data-ko="복수 선택 가능">複数選択可</em></legend><div class="options" id="days"></div></fieldset>
 <label><span data-ja="希望時間帯（日本・韓国時間）" data-ko="희망 시간대 (일본·한국 시간)">希望時間帯（日本・韓国時間）</span><input id="time" required maxlength="140"></label>
 <button type="button" id="consult"><span data-ja="時間は相談して決めたい" data-ko="시간은 상담 후 결정할게요">時間は相談して決めたい</span></button>
+</div>
+<button type="button" id="purposeButton" aria-expanded="false" aria-controls="purposeDetails">
+<span data-ja="受講の目的" data-ko="수강 목적">受講の目的</span>
+<span id="purposeValue"></span>
+</button>
+<div id="purposeDetails" class="fold" hidden>
+<fieldset><legend><span data-ja="受講の目的" data-ko="수강 목적">受講の目的</span><em data-ja="必須・複数選択可" data-ko="필수·복수 선택 가능">必須・複数選択可</em></legend><div class="options" id="goals"></div></fieldset>
+</div>
 <details id="extra"><summary><span data-ja="リプレイコード・その他の希望（任意）" data-ko="리플레이 코드 및 기타 요청 사항 (선택)">リプレイコード・その他の希望（任意）</span></summary>
 <label><span data-ja="リプレイコード" data-ko="리플레이 코드">リプレイコード</span><input id="replay" maxlength="100" spellcheck="false"></label>
 <label><span data-ja="その他の希望・備考" data-ko="기타 요청 사항 및 비고">その他の希望・備考</span><textarea id="note" rows="2" maxlength="800"></textarea></label></details>
+<a id="previewLink" href="./#coaching-preview" rel="noopener noreferrer" target="_blank"><span data-ja="30分の診断例を見る" data-ko="30분 진단 예시 보기">30分の診断例を見る</span> ↗</a>
 <button class="btn" type="submit"><span data-ja="申込内容を確認する" data-ko="신청 내용 확인하기">申込内容を確認する</span></button>
 <p class="muted center"><span data-ja="お申し込み時の決済はありません。" data-ko="신청 시 결제는 없습니다.">お申し込み時の決済はありません。</span></p>
 </form>
@@ -225,6 +309,21 @@ label,fieldset{margin-top:15px}
 </div>
 <div id="fallback"><span data-ja="入力に問題がある場合" data-ko="신청 화면 이용이 어려운 경우">入力に問題がある場合</span>　<a href="https://docs.google.com/forms/d/e/1FAIpQLSd738PNvQuBUKwyvN-IblDNBwb-klqbaFOfXgGxkTiOFucQGQ/viewform" rel="noreferrer noopener" target="_blank"><span data-ja="Google フォームで申し込む" data-ko="Google 설문지로 신청하기">Google フォームで申し込む</span> ↗</a></div>
 </div>
+<section id="intro">
+<div class="label" id="label"></div><h1 id="headline"></h1>
+<p id="pitch"></p>
+<div class="price"><strong id="priceType"></strong><b class="bc" id="fee"></b><span data-ja="円" data-ko="엔">円</span><small id="unit"></small></div>
+<div id="diagnosis">
+<div class="times">
+<h3 data-ja="30分の進め方" data-ko="30분 진단 진행 순서">30分の進め方</h3>
+<div><b class="bc">05<i>MIN</i></b><span data-ja="相談したいことを確認" data-ko="상담 내용 확인">相談したいことを確認</span></div>
+<div><b class="bc">20<i>MIN</i></b><span data-ja="迷った場面をコーチと分析" data-ko="고민되는 장면을 코치와 분석">迷った場面をコーチと分析</span></div>
+<div><b class="bc">05<i>MIN</i></b><span data-ja="次の試合で試すことを決定" data-ko="다음 경기에서 시도할 행동 정하기">次の試合で試すことを決定</span></div>
+</div>
+<details><summary><span data-ja="診断料の充当について" data-ko="진단료 차감 조건">診断料の充当について</span></summary><p><span data-ja="診断完了日から30日以内に、同じ受講者・チームが同じ種類の対象プランをお支払いください。対象は個人4回・12回、チーム4回・8回です。診断は別枠の30分で、通常プランの回数は減りません。" data-ko="진단 완료일부터 30일 이내에 같은 수강생·팀이 같은 유형의 대상 플랜을 결제하면 적용됩니다. 대상은 개인 4·12회, 팀 4·8회입니다. 진단은 별도 30분이며 정규 플랜의 회차를 차감하지 않습니다.">診断完了日から30日以内に、同じ受講者・チームが同じ種類の対象プランをお支払いください。対象は個人4回・12回、チーム4回・8回です。診断は別枠の30分で、通常プランの回数は減りません。</span></p><p><span data-ja="1回プラン・ロール別グループは対象外です。診断料の充当特典は、現金化・譲渡・別のキャンペーンとの併用ができません。掲載済みのセット料金・割引はそのまま適用されます。" data-ko="단회 플랜·롤별 그룹에는 적용되지 않습니다. 진단비 차감 혜택의 현금화·양도 및 별도 프로모션과의 중복 적용은 불가합니다. 기존에 표시된 패키지 요금·할인은 유지됩니다.">1回プラン・ロール別グループは対象外です。診断料の充当特典は、現金化・譲渡・別のキャンペーンとの併用ができません。掲載済みのセット料金・割引はそのまま適用されます。</span></p></details>
+</div>
+<p class="note"><span data-ja="Discordでのオンライン授業です。お申し込み後48時間以内にスタッフからご連絡します。担当コーチと日程はご相談のうえ決定します。" data-ko="Discord에서 진행하는 온라인 수업입니다. 신청 후 48시간 이내에 스태프가 연락드리며, 코치와 일정은 상담 후 확정됩니다.">Discordでのオンライン授業です。お申し込み後48時間以内にスタッフからご連絡します。担当コーチと日程はご相談のうえ決定します。</span></p>
+</section>
 </main>
 <p id="start" class="center" style="padding:48px 20px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSd738PNvQuBUKwyvN-IblDNBwb-klqbaFOfXgGxkTiOFucQGQ/viewform" rel="noreferrer noopener">受講申込 / 수강 신청 ↗</a></p>
 <script src="application-api.js" id="integration" onerror="this.dataset.unavailable=1"></script>
@@ -254,13 +353,18 @@ function startMeasurement(){
     tag.async=true;
     tag.src='https://www.googletagmanager.com/gtag/js?id='+stream;
     document.head.appendChild(tag);
+    // The entry point is selected from the fixed lesson/role lists below.
+    // Content group is available in GA4 without forwarding raw URLs or form fields.
+    const origin = lessonCode ? 'guide_'+lessonCode : topicCode ? 'coaching_'+topicCode : '';
     report=stage=>{
       try{
         if(measured.has(stage))return;
         measured.add(stage);
         gtag('event','academy_apply_'+stage,{
           send_to:stream, page_location:page, page_referrer:'',
-          page_title:'Academy application'
+          page_title:'Academy application',
+          ...(origin ? {content_group:origin} : {}),
+          ...(lessonCode ? {lesson_id:lessonCode} : {})
         });
       }catch(_){/* Analytics must never block an application. */}
     };
@@ -287,6 +391,131 @@ const optionLists=['language','role','goals','days'];
 const inputs=key=>Array.from($(key).querySelectorAll('input'));
 const selected=key=>inputs(key).filter(x=>x.checked).map(x=>+x.value);
 const set=(k,v)=>$(k).textContent=v;
+// Only fixed local copy can prefill the form. Query values never become free text.
+const lessonGoals={
+  tc01:['相手の構成に合わせた動き方を知りたい。','상대 조합에 맞춰 어떻게 움직여야 하는지 알고 싶어요.'],
+  tc02:['ダイブで飛び込むタイミングを見てほしい。','다이브로 진입할 타이밍을 봐 주세요.'],
+  ow1:['味方との距離と仕掛けるタイミングを見てほしい。','팀원과의 거리와 진입 타이밍을 봐 주세요.'],
+  ow2:['攻めるか引くか、判断の基準を知りたい。','진입할 때와 물러날 때를 어떻게 구분하는지 알고 싶어요.'],
+  ow3:['自分のロールで何を優先すべきか知りたい。','제 포지션에서 무엇을 우선해야 하는지 알고 싶어요.'],
+  f01:["試合中の状況を味方に短く伝える方法を知りたい。", "경기 상황을 팀원에게 짧게 전달하는 방법을 알고 싶어요."],
+  f02:["長く戦えていても成果が出ない場面を見てほしい。", "오래 싸웠는데도 성과가 안 난 장면을 봐주세요."],
+  f03:["戦いに参加できない時間をどう減らせるか知りたい。", "교전에 참여하지 못하는 시간을 어떻게 줄일지 알고 싶어요."],
+  f04:["仕掛ける前に、味方と相手の位置関係をどう見るか知りたい。", "진입하기 전에 아군과 상대의 위치 관계를 어떻게 볼지 알고 싶어요."],
+  f05:["遮蔽物と退路を確保しながら戦える位置を教えてほしい。", "엄폐물과 퇴로를 확보하면서 싸울 위치를 알려주세요."],
+  f06:["味方と別の角度を取るとき、どこまで離れていいか知りたい。", "아군과 다른 각을 잡을 때 얼마나 떨어져도 되는지 알고 싶어요."],
+  f07:["自分のアビリティと引き換えに、相手に何を使わせるべきか知りたい。", "제 스킬로 상대의 어떤 스킬을 빼야 하는지 알고 싶어요."],
+  f08:["味方のどの動きを合図に仕掛ければいいか知りたい。", "아군의 어떤 움직임에 맞춰 진입해야 하는지 알고 싶어요."],
+  f09:["移動して有利な構図を作れた場面を一緒に探したい。", "어디로 이동했으면 더 유리한 구도를 만들 수 있었을지 같이 보고 싶어요."],
+  f10:["ファイトを続けるか、一度引いて立て直すかの判断を見てほしい。", "교전을 이어갈지 한 번 빠져서 재정비할지 판단한 장면을 봐주세요."],
+  f11:["人数差が変わったとき、誰を優先して狙うか知りたい。", "인원 차이가 바뀌었을 때 누구부터 노려야 할지 알고 싶어요."],
+  f12:["残り時間を見て、目標に触るタイミングを判断したい。", "남은 시간을 보고 언제 거점이나 화물에 붙어야 할지 알고 싶어요."],
+  f13:["相手の構成に合わせて、自分の動きをどう変えるか知りたい。", "상대 조합에 맞춰 제 움직임을 어떻게 바꿀지 알고 싶어요."],
+  f14:["相手の位置や使ったアビリティから、次の動きを読みたい。", "상대 위치와 사용한 스킬을 보고 다음 움직임을 예측하고 싶어요."],
+  f15:["ランク戦で味方と狙いを合わせる声かけを練習したい。", "경쟁전에서 팀원과 목표를 맞추는 콜을 연습하고 싶어요."],
+  f16:["試合を一緒に振り返って、最初に直す課題を一つ決めたい。", "경기를 함께 돌아보고 가장 먼저 고칠 점 하나를 정하고 싶어요."],
+  f17:["有利だった構図が崩れた瞬間を見つけたい。", "유리하던 구도가 무너진 순간을 찾고 싶어요."],
+  f18:["次の仕掛けに間に合うように、いつ休んで移動するか決めたい。", "다음 진입에 맞춰 언제 정비하고 이동할지 정하고 싶어요."],
+  f19:["味方が攻撃を続けられるように、自分が何をすべきか知りたい。", "아군이 계속 공격할 수 있게 제가 무엇을 해야 할지 알고 싶어요."],
+  f20:["攻めるテンポを上げる場面と、待つ場面を見分けたい。", "공격 템포를 올릴 때와 기다릴 때를 구분하고 싶어요."],
+  f21:["先に仕掛けるために、ファイト前の準備を見直したい。", "선제공격을 위해 교전 전에 무엇을 준비할지 점검하고 싶어요."],
+  f22:["相手が先に動き出すサインを見つけたい。", "상대가 먼저 들어올 때 나타나는 신호를 찾고 싶어요."],
+  f23:["相手に先手を取られた直後の対応を見てほしい。", "상대에게 선공을 내준 직후의 대처를 봐주세요."],
+  f24:["相手にアビリティを使わせた後、いつ攻めに転じるか知りたい。", "상대의 스킬을 뺀 뒤 언제 공격으로 전환하면 좋을지 알고 싶어요."],
+  f25:["自分とチームの仕掛けがずれる原因を知りたい。", "팀과 제 진입 타이밍이 어긋나는 원인을 알고 싶어요."],
+  f26:["相手の位置が分からないとき、何を基準に動くか知りたい。", "상대 위치가 안 보일 때 무엇을 기준으로 움직일지 알고 싶어요."],
+  f27:["負けた場面でも、判断自体が正しかったか確かめたい。", "진 교전에서도 판단 자체는 맞았는지 확인하고 싶어요."],
+  f28:["よく使うヒーローで、マップや対面に合わせた動き方を知りたい。", "주로 쓰는 영웅으로 맵과 상대에 맞춰 움직이는 법을 알고 싶어요."],
+  f29:["不利な場面で選べた行動を一緒に振り返りたい。", "불리한 상황에서 어떤 선택을 할 수 있었는지 함께 보고 싶어요."],
+  f30:["味方が動けるスペースを取り、維持する方法を知りたい。", "아군이 움직일 공간을 만들고 유지하는 방법을 알고 싶어요."],
+  f31:["前に出るか、その場を保つか、引くかの判断を見てほしい。", "전진할지 자리를 지킬지 빠질지 판단한 장면을 봐주세요."],
+  f32:["防御と移動のアビリティを使う順番を見直したい。", "방어기와 이동기 사용 순서를 점검하고 싶어요."],
+  f33:["味方の攻撃とサポートが両方届く位置で戦いたい。", "아군의 공격과 지원이 모두 닿는 위치에서 싸우고 싶어요."],
+  f34:["次のファイトまでに、どこで態勢を整えるべきか知りたい。", "다음 교전까지 어디에서 재정비하면 좋을지 알고 싶어요."],
+  f35:["誰にプレッシャーをかけると味方が動きやすいか知りたい。", "누구를 압박해야 아군이 움직이기 편해질지 알고 싶어요."],
+  f36:["正面の味方に合わせて、横から仕掛けるタイミングを見てほしい。", "정면의 아군과 맞춰 측면에서 진입하는 타이밍을 봐주세요."],
+  f37:["味方が前に出る瞬間に、自分の攻撃を合わせたい。", "아군이 전진하는 순간에 제 공격을 맞추고 싶어요."],
+  f38:["倒されずに位置を変えたり、リロードしたりするタイミングを知りたい。", "살아남으면서 위치를 바꾸거나 재장전할 타이밍을 알고 싶어요."],
+  f39:["チャンスをキルやエリアの確保につなげる方法を知りたい。", "기회를 처치나 공간 확보로 연결하는 법을 알고 싶어요."],
+  f40:["回復、攻撃、味方への支援のどれを優先するか見てほしい。", "치유와 공격, 아군 지원 중 무엇을 우선할지 봐주세요."],
+  f41:["自分の安全を保ちながら、味方に回復が届く位置を知りたい。", "안전하게 아군에게 치유를 줄 수 있는 위치를 알고 싶어요."],
+  f42:["大事なアビリティを何のために残すか決めたい。", "핵심 스킬을 어떤 상황에 대비해 아껴야 할지 정하고 싶어요."],
+  f43:["味方が仕掛ける前に、どんな支援を準備できるか知りたい。", "아군이 진입하기 전에 어떤 지원을 준비할 수 있을지 알고 싶어요."],
+  f44:["もう一人のサポートと、誰を支えるか分担したい。", "다른 서포터와 누가 누구를 지원할지 역할을 나누고 싶어요."],
+};
+const examples={
+  timing:['味方と仕掛けるタイミングを合わせたい。','팀원과 진입 타이밍을 맞추고 싶어요.'],
+  position:['味方を助けやすい立ち位置を知りたい。','팀원을 지원하기 좋은 위치를 알고 싶어요.'],
+  unsure:['最初に何を直すべきか、コーチと決めたい。','먼저 고칠 점을 코치와 함께 정하고 싶어요.'],
+  damage:['味方と同じ相手を狙うタイミングを知りたい。','팀원과 같은 적을 집중 공격할 타이밍을 알고 싶어요.']
+};
+const requestedLesson=params.get('lesson');
+const diagnosisEntry=index('plan',8,0)<2;
+const lessonCode=diagnosisEntry && /^(?:tc0[12]|ow[123]|f(?:0[1-9]|[1-3][0-9]|4[0-4]))$/.test(requestedLesson)
+  && Object.prototype.hasOwnProperty.call(lessonGoals,requestedLesson) ? requestedLesson : '';
+const topicCode=diagnosisEntry && ['tank','support','damage'].includes(params.get('topic')) ? params.get('topic') : '';
+const chips=['timing','position','unsure'];
+const preset={tank:'timing',support:'position',damage:'damage'}[topicCode];
+let reviewed=null;
+let activeExample=preset || lessonCode || '';
+let examplePrefix='', generatedGoal='', chosenPurpose=false, autoTime='';
+function goalText(key){
+  return (lessonGoals[key]||examples[key])[lang];
+}
+function updateHint(){
+  const custom=$('goal').value.trim() && $('goal').value!==generatedGoal;
+  set('hint',custom || examplePrefix ? text('選ぶと例文を追記できます','선택하면 예문을 덧붙여요')
+    :text('例文は自由に編集できます','예문을 수정할 수 있어요'));
+  const mark=({tc02:'timing',damage:'timing',ow1:'timing'})[activeExample]||activeExample;
+  chips.forEach(id=>$(id).setAttribute('aria-pressed',String(!custom && id===mark)));
+}
+function suggest(key){
+  const field=$('goal');
+  // A second tap replaces only a generated suffix. Never discard typed text.
+  const suffix=goalText(key);
+  let prefix=field.value===generatedGoal?examplePrefix:field.value;
+  if(prefix && !prefix.endsWith('\n'))prefix+='\n';
+  if(prefix.length+suffix.length>800){
+    set('hint',text('800文字まで入力できます。','800자까지 입력할 수 있어요.'));
+    return;
+  }
+  examplePrefix=prefix;
+  activeExample=key;
+  field.value=generatedGoal=prefix+suffix;
+  if(!chosenPurpose){
+    const purpose=['timing','damage','tc01','tc02','ow1'].includes(key)?2:1;
+    inputs('goals').forEach((el,i)=>el.checked=i===purpose);
+  }
+  updateHint();
+  updateDetails();
+  validate();
+}
+function presetTime(){
+  autoTime=text('相談希望','협의 희망');
+  $('time').value=autoTime;
+}
+function updateDetails(){
+  const days=selected('days');
+  const dayNames=days.map(i=>selectName('days',i)).join(' · ');
+  const time=$('time').value.trim();
+  const flexible=days.includes(7) && time===autoTime;
+  set('scheduleValue',flexible?text('日程は相談','일정 협의 희망'):[dayNames,time].filter(Boolean).join(' / ')||text('日時を選ぶ','일정 선택'));
+  set('purposeValue',selected('goals').map(i=>selectName('goals',i)).join(' · ')||text('目的を選択（必須）','목적 선택 (필수)'));
+}
+function fold(id,open){
+  $(id+'Details').hidden=!open;
+  $(id+'Button').setAttribute('aria-expanded',String(open));
+}
+function setupSuggestions(){
+  for(const id of ['schedule','purpose']){
+    $(id+'Button').onclick=()=>fold(id,$(id+'Details').hidden);
+  }
+  for(const id of chips)$(id).onclick=()=>{suggest(id);report('start')};
+  inputs('days')[7].checked=true;
+  presetTime();
+  if(topicCode)inputs('role')[['tank','damage','support'].indexOf(topicCode)].checked=true;
+  if(activeExample)suggest(activeExample);
+}
 function initialize(){
   ['plan','coach'].forEach(key=>{
     choices[key][0].forEach((_,i)=>$(key).add(new Option('',String(i))));
@@ -308,10 +537,12 @@ function initialize(){
       if(k==='days'&&box.checked){
         if(box.value==='7'){
           inputs(k).slice(0,7).forEach(el=>el.checked=false);
-          if(!$('time').value.trim())$('time').value=text('相談希望','협의 희망');
+          if(!$('time').value.trim())presetTime();
         }
         else inputs(k)[7].checked=false;
       }
+      if(k==='goals')chosenPurpose=true;
+      updateDetails();
       validate();
     };
   });
@@ -321,13 +552,19 @@ function display(){
   const title=selectName('plan',i);
   const minute=diag?text('30分','30분'):i<=4?text('各60分','회당 60분'):i===8?text('計720分','총 720분'):'';
   set('entryTitle',diag?text('30分診断のお申し込み','30분 진단 신청'):text('受講のお申し込み','수강 신청'));
-  set('chosen',title);set('duration',minute);set('coachName',selectName('coach',+$('coach').value));
+  set('chosen',diag?(team?text('チーム','팀'):text('個人','개인')):title);
+  set('duration',minute);
+  set('summaryFee',prices[i]+text('円（税込）','엔 (세금 포함)'));
+  $('previewLink').hidden=i!==0;
+  $('previewLink').href='./?lang='+(lang?'ko':'ja')+(lessonCode?'&lesson='+lessonCode:'')+
+    '&coach='+$('coach').value+(params.has('qa') || params.has('check')?'&qa=1':'')+'#coaching-preview';
+  $('previewLink').setAttribute('aria-label',text('30分の診断例を見る（新しいタブ）','30분 진단 예시 보기 (새 탭)'));
   set('priceType',diag?text('初回限定','첫 1회 한정'):text('受講料','수강료'));
   set('unit',team?text('（税込・チーム全体）','(세금 포함·팀 전체)'):text('（税込・1名分）','(세금 포함·1인)'));
   set('fee',prices[i]);
   set('label',(diag?'FIRST SESSION':team?'TEAM COACHING':i===8?'GROUP CLASS':'PERSONAL COACHING')+'　/　OVERWATCH');
   if(diag){
-    $('headline').innerHTML=text('30分で、<br>課題と次の一手を。','30분 진단으로<br> 다음 연습 정하기');
+    $('headline').innerHTML=text('まずは、悩みを<br>一つ選んでください。','가장 궁금한 점을<br> 하나 골라 주세요.');
     set('pitch',team?text('チームの代表者と一緒に、連携や練習の課題を整理します。リプレイがなくてもご相談いただけます。','팀 대표자와 함께 팀 합과 연습의 과제를 정리합니다. 리플레이 없이도 상담할 수 있습니다.'):text('リプレイがなくても、目標や練習方法を相談できます。診断だけの受講も歓迎です。','리플레이 없이도 목표와 연습 방법을 상담할 수 있습니다. 진단만 받아도 됩니다.'));
   }else{
     set('headline',title);
@@ -338,10 +575,19 @@ function display(){
   for(const key of ['team','count']){
     $(key).required=team;$(key).disabled=!team;
   }
-  set('change',$('settings').hidden?text('変更する','변경하기'):text('閉じる','닫기'));
+  set('change',$('settings').hidden?text('プラン変更','플랜 변경'):text('閉じる','닫기'));
 }
 function translate(k){
   lang=k;
+  if(!$('entry').hidden){
+    if(activeExample && $('goal').value===generatedGoal){
+      const translated=examplePrefix+goalText(activeExample);
+      if(translated.length<=800)$('goal').value=generatedGoal=translated;
+    }
+    if(autoTime && $('time').value===autoTime)presetTime();
+  }
+  updateHint();
+  updateDetails();
   document.documentElement.lang=k?'ko':'ja';
   document.title=text('受講申込','수강 신청')+' | 99DIVINE ACADEMY';
   $('jp').setAttribute('aria-pressed',String(!k));
@@ -355,7 +601,7 @@ function translate(k){
   $('time').placeholder=text('例　平日 19:00〜22:00','예시　평일 19:00~22:00');
   display();
   validate();
-  if(!$('review').hidden)showReview(read());
+  if(!$('review').hidden)showReview(reviewed);
 }
 function validate(){
   for(const key of ['game','discord','goal','time','team','count']){
@@ -380,32 +626,33 @@ function showReview(d){
   const add=(jp,kr,v)=>{
     if(!v)return;
     const row=document.createElement('div'),key=document.createElement('dt'),value=document.createElement('dd');
+    if(['希望プラン · 受講料','受講の目的','相談したいこと・受講の目標','メインロール','リプレイコード','その他の希望・備考'].includes(jp))row.className='full';
     key.textContent=text(jp,kr);value.textContent=v;
     row.append(key,value);box.append(row);
   };
-  add('希望プラン','희망 플랜',selectName('plan',d.plan)+(d.plan<2?text('（30分）',' (30분)'):''));
-  add('受講料','수강료',cost(d.plan));
+  add('希望プラン · 受講料','희망 플랜 · 수강료',selectName('plan',d.plan)+(d.plan<2?text('（30分）',' (30분)'):'')+' · '+cost(d.plan));
   add('希望コーチ','희망 코치',selectName('coach',d.coach));
   add('受講言語','수업 언어',selectName('language',d.language));
-  add('ゲーム内ネーム／BattleTag','게임 내 닉네임 / 배틀태그',d.game);
+  add('ゲーム内ネーム','게임 내 닉네임',d.game);
   add('Discordユーザー名','Discord 사용자명',d.discord);
   add('チーム名','팀명',d.team);add('参加予定人数','참가 인원',d.count);
   add('メインロール','주 포지션',selectName('role',d.role));
   add('受講の目的','수강 목적',d.goals.map(i=>selectName('goals',i)).join(' · '));
   add('相談したいこと・受講の目標','상담할 내용 또는 수강 목표',d.goal);
   add('受講しやすい曜日','수강 가능한 요일',d.days.map(i=>selectName('days',i)).join(' · '));
-  add('希望時間帯（日本・韓国時間）','희망 시간대 (일본·한국 시간)',d.time);
+  add('希望時間帯（日本時間）','희망 시간대 (한국 시간)',d.time);
   add('リプレイコード','리플레이 코드',d.replay);add('その他の希望・備考','기타 요청 사항 및 비고',d.note);
 }
 function step(id){
   for(const key of ['entry','review','success'])$(key).hidden=id!==key;
   $('fallback').hidden=id==='success';
+  $('intro').hidden=id==='success';
   const title=$(id+'Title');
   title.focus({preventScroll:true});
   title.scrollIntoView({block:'start'});
 }
 if($('integration')&&$('integration').dataset.unavailable)return;
-initialize();translate(lang);
+initialize();setupSuggestions();translate(lang);
 $('jp').onclick=()=>translate(0);
 $('kr').onclick=()=>translate(1);
 $('change').onclick=()=>{
@@ -414,16 +661,24 @@ $('change').onclick=()=>{
   $('change').setAttribute('aria-expanded',String(!box.hidden));
   display();if(!box.hidden)$('plan').focus();
 };
-$('consult').onclick=()=>{$('time').value=text('相談希望','협의 희망');validate()};
-$('entry').oninput=validate;
+$('consult').onclick=()=>{presetTime();updateDetails();validate()};
+$('entry').oninput=e=>{
+  if(e.target===$('goal')){
+    if($('goal').value!==generatedGoal){activeExample='';generatedGoal='';examplePrefix=''}
+    updateHint();
+  }
+  if(e.target===$('time')){autoTime='';updateDetails()}
+  validate();
+};
 $('entry').addEventListener('input',()=>report('start'));
 $('consult').addEventListener('click',()=>report('start'));
 $('entry').noValidate=true;
-let reviewed=null;
 $('entry').onsubmit=e=>{
   e.preventDefault();
   if(busy||submitted)return;
   validate();
+  if(!selected('days').length||!$('time').value.trim())fold('schedule',true);
+  if(!selected('goals').length)fold('purpose',true);
   if(!$('entry').reportValidity())return;
   $('privacy').checked=$('terms').checked=false;
   reviewed=read();
@@ -453,6 +708,8 @@ $('review').onsubmit=async e=>{
     report('complete');
     reviewed=null;
     $('results').textContent='';
+    activeExample='';generatedGoal='';examplePrefix='';
+    set('scheduleValue','');set('purposeValue','');
     $('entry').reset();$('review').reset();
     $('plan').value=String(data.plan);$('coach').value=String(data.coach);
     step('success');

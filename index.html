@@ -9,16 +9,29 @@
   const plan = /^[0-8]$/.test(p) ? p : '0';
   const coach = /^[0-2]$/.test(c) ? c : '2';
   const lang = params.get('lang') === 'ko' ? 'ko' : 'ja';
-  location.replace('apply.html?plan=' + plan + '&coach=' + coach + '&lang=' + lang);
+  const dest = new URLSearchParams({plan,coach,lang});
+  const lesson = params.get('lesson'), topic = params.get('topic');
+  if (/^(?:tc0[12]|ow[123]|f(?:0[1-9]|[1-3][0-9]|4[0-4]))$/.test(lesson)) dest.set('lesson',lesson);
+  if (['tank','support','damage'].includes(topic)) dest.set('topic',topic);
+  if (params.has('qa')) dest.set('qa','1');
+  location.replace('apply.html?' + dest.toString());
 })();
 </script>
 <!-- Google tag (gtag.js) — GA4 Divine_Academy (G-YS0NTWLRCX) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YS0NTWLRCX"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-YS0NTWLRCX');
+  (function(){
+    const p = new URLSearchParams(location.search);
+    if (p.has('qa') || p.has('check') || p.get('apply')==='1' ||
+        navigator.globalPrivacyControl || navigator.doNotTrack==='1') return;
+    const tag=document.createElement('script');
+    tag.async=true;
+    tag.src='https://www.googletagmanager.com/gtag/js?id=G-YS0NTWLRCX';
+    document.head.appendChild(tag);
+    gtag('js', new Date());
+    gtag('config', 'G-YS0NTWLRCX');
+  })();
 </script>
 <!-- /Google tag -->
 <meta charset="UTF-8">
@@ -726,6 +739,80 @@
     .learning-value h3,.feedback-example h3{font-size:23px}
     .coach-proof{font-size:14px;overflow-wrap:anywhere}
   }
+
+  /* Role-based first-session examples */
+  .case-link{display:inline-flex;align-items:center;min-height:44px;color:var(--gold-bright);font-size:15px;font-weight:700}
+  .case-link span:last-child{margin-left:7px}
+  .case-link:hover span:first-child{text-decoration:underline;text-underline-offset:4px}
+  .case-link + .diagnosis-steps{margin-top:4px}
+  #coaching-preview{scroll-margin-top:65px;background:#111214;border-bottom:1px solid var(--line);padding:52px 0 58px;line-height:1.5;letter-spacing:0;overflow-wrap:anywhere}
+  #coaching-preview:lang(ko){word-break:keep-all}
+  .case-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+  .case-kicker,.case-num,.case-order{font:600 19px/1.2 'Barlow Condensed',sans-serif;color:var(--gold)}
+  .case-grid h2{font-size:clamp(28px,3.8vw,46px);letter-spacing:-.035em;line-height:1.35;margin:12px 0 18px}
+  .case-intro{font-size:17px;line-height:1.8;color:var(--ink-dim)}
+  .case-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:33px 0 24px}
+  .case-tabs[hidden]{display:none}
+  .case-tabs button{font:inherit;font-weight:700;cursor:pointer;border:1px solid #494b50;background:#1c1d20;color:#d0ced0;padding:7px 3px;min-height:46px;scroll-margin:84px 0}
+  .case-tabs button:hover{border-color:var(--gold)}
+  .case-tabs button[aria-selected=true]{color:var(--gold-bright);border-color:var(--gold);background:#322b1b}
+  .case-board{position:relative;background:#191b1f;border:1px solid #393b40}
+  .case-board svg{display:block;width:100%;height:auto;font:800 18px 'Archivo',sans-serif}
+  .case-board .case-overlay{position:absolute;top:11px;left:14px;right:14px;display:flex;justify-content:space-between;color:var(--gold);font:600 14px/1 'Barlow Condensed',sans-serif}
+  .case-overlay span+span{color:#b8b9bd}
+  .case-board .actor{fill:#a8ddcb}
+  .case-board .chosen{fill:var(--gold)}
+  .case-board .actor .ring{display:none}
+  .case-board .chosen .ring{display:inline;stroke:var(--gold);stroke-width:1.5;fill:none}
+  .case-board .route{display:none}
+  .case-board .route.active{display:inline}
+  .case-legend,.case-price{display:flex;align-items:center;flex-wrap:wrap;font-weight:700}
+  .case-legend>span{margin-right:clamp(12px,4vw,20px)}
+  .case-legend b{margin-left:6px}
+  .case-price>span{margin-right:7px}
+  .case-legend{margin:14px 0 0;font-size:14px;color:var(--gold-bright)}
+  .case-legend span:nth-child(2){color:#a8ddcb}
+  .case-legend span:nth-child(3){color:#f39179}
+  .case-legend small,.case-price small{margin-left:auto;color:#bcbdc1;font-size:14px;font-weight:400}
+  .case-output{display:flex;flex-direction:column;justify-content:space-between;min-width:0;scroll-margin:86px 0}
+  .case-output:focus-visible{outline:2px solid var(--gold-bright);outline-offset:5px}
+  .case-feedback{border:1px solid #383b40;border-top:4px solid var(--gold);background:#1d1f21;padding:28px clamp(20px,2.5vw,34px) 14px;flex:1}
+  .case-feedback h3{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(18px,2vw,24px)}
+  .case-order{font-size:23px}
+  .case-num{margin-right:12px}
+  .case-feedback dt{display:flex;align-items:center;font-weight:700;color:var(--gold-bright);font-size:15px;padding-top:26px}
+  .case-feedback dd{font-weight:700;font-size:clamp(18px,1.8vw,21px);margin-top:14px;padding-bottom:26px}
+  .case-feedback dd:not(:last-child){border-bottom:1px solid #3b3d42}
+  .case-price{font-size:19px;margin:31px 0 17px}
+  .case-apply{display:flex;justify-content:center;position:relative;padding:13px 36px 13px 14px;min-height:54px;text-align:center;font-size:18px;border-radius:4px;scroll-margin:86px 0 95px}
+  .case-apply svg{position:absolute;right:14px}
+  .case-note{font-size:14px;color:#b8b9bd;text-align:center;margin-top:17px}
+  .sticky-bar.case-cta-visible{visibility:hidden}
+  @media(max-width:820px){
+    #coaching-preview{padding:23px 0 31px}
+    .case-grid{display:block;max-width:560px;padding:0 20px}
+    .case-kicker{font-size:16px}
+    .case-grid h2{font-size:clamp(24px,7.4vw,35px);margin:6px 0 15px}
+    .case-intro,.case-feedback h3{display:none}
+    .case-tabs{margin:0 0 18px;gap:6px}
+    .case-tabs button{font-size:15px;min-height:44px}
+    .case-board .case-overlay{font-size:13px;top:10px;left:12px;right:12px}
+    .case-legend{font-size:13px;margin:10px 0 3px}
+    .case-legend small,.case-price small{font-size:12px}
+    .case-feedback{padding:0;border:0;background:transparent}
+    .case-feedback dt{padding-top:15px;font-size:14px}
+    .case-num{font-size:16px}
+    .case-feedback dd{font-size:16px;margin:6px 0 0;padding-bottom:11px}
+    .case-price{font-size:16px;margin:14px 0 12px}
+    .case-apply{font-size:16px}
+    .case-note{font-size:13px;margin-top:12px}
+  }
+  @media(max-width:359px){
+    .case-grid{padding:0 15px}
+    .case-legend{font-size:12px}
+    .case-price{font-size:15px}
+    .case-price small,.case-legend small{font-size:11px}
+  }
 </style>
 </head>
 <body>
@@ -770,6 +857,7 @@
       <h2 id="diagnosis-title" data-t="diag_h">30分で、課題と次の一手を。</h2>
       <p class="diag-price" data-t="diag_badge">初回限定　5,000円（税込）</p>
       <p class="diag-intro" data-t="diag_intro">リプレイがなくても、目標や練習方法を相談できます。診断だけの受講も歓迎です。</p>
+      <a class="case-link" data-ga="cta_coaching_preview" href="#coaching-preview"><span data-t="case_link">ロール別の診断例を見る</span><span aria-hidden="true">↓</span></a>
       <ol class="diagnosis-steps">
         <li><span class="diag-duration" lang="en">05<small>MIN</small></span><h3 data-t="diag_goal_short">目標の確認</h3></li>
         <li><span class="diag-duration" lang="en">20<small>MIN</small></span><h3 data-t="diag_focus_short">優先する課題を診断</h3></li>
@@ -787,6 +875,79 @@
       </div>
       <p class="signup-note" data-t="signup_note">フォーム送信後48時間以内にご連絡します。お申し込み時の決済はありません。</p>
       <p class="diag-credit-short" data-t="diag_credit_short">診断後30日以内に対象プランへ進むと、診断料5,000円をプラン料金から差し引きます。</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- Interactive coaching example · one panel shared by the three roles -->
+<section id="coaching-preview" aria-labelledby="case-heading">
+  <div class="wrap case-grid">
+    <div>
+      <p class="case-kicker" lang="en">COACHING PREVIEW　 /　 30 MIN</p>
+      <h2 id="case-heading" data-t="case_title">30分で、何が変わる？</h2>
+      <p class="case-intro" data-t="case_intro">一つの場面を振り返り、次の試合で試すことを決めます。</p>
+      <div class="case-tabs" role="tablist" aria-labelledby="case-heading" hidden>
+        <button type="button" id="case-tank" data-role="tank" role="tab" aria-controls="case-panel" aria-selected="true" data-t="case_tank">タンク</button>
+        <button type="button" id="case-support" data-role="support" role="tab" aria-controls="case-panel" aria-selected="false" tabindex="-1" data-t="case_support">サポート</button>
+        <button type="button" id="case-damage" data-role="damage" role="tab" aria-controls="case-panel" aria-selected="false" tabindex="-1" data-t="case_damage">ダメージ</button>
+      </div>
+      <figure aria-hidden="true">
+        <div class="case-board">
+          <div class="case-overlay" lang="en"><span>REPLAY　/　02</span><span>PAUSE　II</span></div>
+          <svg viewBox="0 0 450 268" focusable="false">
+            <defs>
+              <pattern id="case-grid" width="32" height="30" patternUnits="userSpaceOnUse">
+                <path d="M0 30V0H32" fill="none" stroke="#33363b" stroke-width="1"/>
+              </pattern>
+              <marker id="case-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M1 1L9 5L1 9" fill="none" stroke="#d9a425" stroke-width="1.5"/>
+              </marker>
+            </defs>
+            <rect width="450" height="268" fill="url(#case-grid)"/>
+            <g fill="#42464a" stroke="#646972">
+              <rect x="160" y="43" width="105" height="32"/>
+              <rect x="271" y="146" width="94" height="32"/>
+              <rect x="55" y="137" width="54" height="32"/>
+            </g>
+            <path d="M105 95L343 80M180 192L95 221" stroke="#a8ddcb" stroke-width="1.4"/>
+            <g stroke="#d9a425" stroke-width="2.6" fill="none" stroke-dasharray="11 8" marker-end="url(#case-tip)">
+              <path class="route active" data-route="tank" d="M180 192L316 98"/>
+              <path class="route" data-route="support" d="M95 221L115 180"/>
+              <path class="route" data-route="damage" d="M105 95L181 90"/>
+            </g>
+            <g text-anchor="middle">
+              <g transform="translate(343 80)" fill="#f39179">
+                <circle r="21" fill="none" stroke="#f39179" stroke-width="1.5"/>
+                <circle r="16"/><path d="M-6-6L6 6M6-6L-6 6" stroke="#111214" stroke-width="2"/>
+              </g>
+              <g transform="translate(180 192)" class="actor chosen" data-actor="tank"><circle r="20" class="ring"/><circle r="16"/><text y="6" fill="#111214">T</text></g>
+              <g transform="translate(95 221)" class="actor" data-actor="support"><circle r="20" class="ring"/><circle r="16"/><text y="6" fill="#111214">S</text></g>
+              <g transform="translate(105 95)" class="actor" data-actor="damage"><circle r="20" class="ring"/><circle r="16"/><text y="6" fill="#111214">D</text></g>
+            </g>
+          </svg>
+        </div>
+        <figcaption class="case-legend"><span>●<b data-t="case_self">自分</b></span><span>●<b data-t="case_ally">味方</b></span><span>×<b data-t="case_enemy">相手</b></span><small data-t="case_map">説明用の図</small></figcaption>
+      </figure>
+    </div>
+    <div id="case-panel" class="case-output" role="tabpanel" aria-labelledby="case-tank" tabindex="0">
+      <div class="case-feedback">
+        <h3><span data-t="case_feedback">コーチからのフィードバック例</span><span class="case-order" aria-hidden="true">01</span></h3>
+        <dl>
+          <dt><span class="case-num">01</span><span data-t="case_problem">試合での悩み</span></dt>
+          <dd data-t="case_tank_1">先に飛び込んで、すぐに倒される。</dd>
+          <dt><span class="case-num">02</span><span data-t="case_check">コーチと確認すること</span></dt>
+          <dd data-t="case_tank_2">味方が同じ相手を狙える位置にいるか。</dd>
+          <dt><span class="case-num">03</span><span data-t="case_next">次の3試合で試すこと</span></dt>
+          <dd data-t="case_tank_3">飛び込む前に、狙う相手を味方に伝える。</dd>
+        </dl>
+      </div>
+      <p class="case-price"><span data-t="case_price">初回 30分 ・ 5,000円（税込）</span><small data-t="case_replay">リプレイ不要</small></p>
+      <a class="btn btn-gold case-apply" href="apply.html?plan=0&amp;coach=2&amp;lang=ja&amp;topic=tank">
+        <span data-t="case_cta">この悩みで診断を申し込む</span>
+        <svg aria-hidden="true" focusable="false" width="20" height="16" viewBox="0 0 20 16"><path d="M1 8H18M12 2L18 8L12 14" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
+      </a>
+      <p class="case-note" data-t="case_note">架空の場面を使った個人診断の例です。</p>
     </div>
   </div>
 </section>
@@ -1187,6 +1348,33 @@
 <script>
 const I18N = {
   "ja": {
+    "case_link": "ロール別の診断例を見る",
+    "case_title": "30分で、何が変わる？",
+    "case_intro": "一つの場面を振り返り、次の試合で試すことを決めます。",
+    "case_tank": "タンク",
+    "case_support": "サポート",
+    "case_damage": "ダメージ",
+    "case_self": "自分",
+    "case_ally": "味方",
+    "case_enemy": "相手",
+    "case_map": "説明用の図",
+    "case_feedback": "コーチからのフィードバック例",
+    "case_problem": "試合での悩み",
+    "case_check": "コーチと確認すること",
+    "case_next": "次の3試合で試すこと",
+    "case_tank_1": "先に飛び込んで、すぐに倒される。",
+    "case_tank_2": "味方が同じ相手を狙える位置にいるか。",
+    "case_tank_3": "飛び込む前に、狙う相手を味方に伝える。",
+    "case_support_1": "味方を追うと、自分が先に倒される。",
+    "case_support_2": "遮蔽物のそばから味方に回復が届くか。",
+    "case_support_3": "角を出る前に戻る場所を決める。",
+    "case_damage_1": "タンクと攻めるタイミングがずれる。",
+    "case_damage_2": "タンクが前に出る合図を聞けているか。",
+    "case_damage_3": "合図を聞いたら同じ相手に狙いを絞る。",
+    "case_price": "初回 30分 ・ 5,000円（税込）",
+    "case_replay": "リプレイ不要",
+    "case_cta": "この悩みで診断を申し込む",
+    "case_note": "架空の場面を使った個人診断の例です。",
     "rev_name_h": "Hさん",
     "rev_name_a": "Aさん",
     "rev_name_s": "Sさん",
@@ -1533,6 +1721,33 @@ const I18N = {
     "memo_link": "個人の通常プランには、受講内容と改善ポイントを振り返るフィードバックメモが含まれます。内容は課題・担当コーチに応じて調整します。"
   },
   "ko": {
+    "case_link": "포지션별 진단 예시 보기",
+    "case_title": "30분, 무엇이 달라질까요?",
+    "case_intro": "한 장면을 되짚어 보고 다음 경기에서 시도할 행동을 정합니다.",
+    "case_tank": "돌격",
+    "case_support": "지원",
+    "case_damage": "공격",
+    "case_self": "나",
+    "case_ally": "아군",
+    "case_enemy": "상대",
+    "case_map": "상황 예시",
+    "case_feedback": "코치 피드백 예시",
+    "case_problem": "경기 중 겪는 어려움",
+    "case_check": "코치와 확인할 점",
+    "case_next": "다음 세 경기에서 시도할 것",
+    "case_tank_1": "먼저 뛰어들었다가 바로 쓰러져요.",
+    "case_tank_2": "아군도 같은 상대를 노릴 수 있는 위치인가요?",
+    "case_tank_3": "진입하기 전에 노릴 상대를 팀에 알립니다.",
+    "case_support_1": "아군을 따라가다 제가 먼저 쓰러져요.",
+    "case_support_2": "엄폐물 옆에서 아군을 치유할 수 있나요?",
+    "case_support_3": "모퉁이를 돌기 전에 돌아갈 곳을 정합니다.",
+    "case_damage_1": "탱커와 공격 타이밍이 엇갈려요.",
+    "case_damage_2": "탱커가 진입하는 신호를 들었나요?",
+    "case_damage_3": "신호를 들으면 탱커와 같은 상대를 노립니다.",
+    "case_price": "첫 30분 · 5,000엔 (세금 포함)",
+    "case_replay": "리플레이 불필요",
+    "case_cta": "이 고민으로 진단 신청하기",
+    "case_note": "가상의 경기 상황으로 구성한 개인 진단 예시입니다.",
     "rev_name_h": "H 수강생",
     "rev_name_a": "A 수강생",
     "rev_name_s": "S 수강생",
@@ -1906,10 +2121,71 @@ document.querySelectorAll('.lang button').forEach(b=>{
 function initLang(){
   let l='ja';
   try{ l = localStorage.getItem('lang') || 'ja'; }catch(e){}
+  if(location.hash==='#coaching-preview'){
+    const requested = new URLSearchParams(location.search).get('lang');
+    if(requested==='ko'||requested==='ja') l=requested;
+  }
   if(!I18N[l]) l='ja';
   setLang(l);
 }
 initLang();
+
+
+/* The preview shares the site's language and keeps its selected example on a language switch. */
+(function(){
+  const root = document.getElementById('coaching-preview');
+  const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+  const panel = root.querySelector('[role="tabpanel"]');
+  const apply = root.querySelector('.case-apply');
+  const route = new URLSearchParams(location.search);
+  const fromExample = location.hash === '#coaching-preview';
+  const coach = fromExample && /^[012]$/.test(route.get('coach')) ? route.get('coach') : '2';
+  const lesson = fromExample && /^(?:tc0[12]|ow[123]|f(?:0[1-9]|[1-3][0-9]|4[0-4]))$/.test(route.get('lesson')) ? route.get('lesson') : '';
+  function updateLink(){
+    const role = root.querySelector('[aria-selected="true"]').dataset.role;
+    const lang = document.documentElement.lang === 'ko' ? 'ko' : 'ja';
+    apply.href = 'apply.html?plan=0&coach=' + coach + '&lang=' + lang + '&topic=' + role +
+      (lesson ? '&lesson=' + lesson : '') + (route.has('qa') || route.has('check') ? '&qa=1' : '');
+    apply.dataset.ga='cta_coaching_' + role;
+  }
+  function select(tab){
+    const role = tab.dataset.role;
+    const dict = I18N[document.documentElement.lang] || I18N.ja;
+    tabs.forEach(item=>{
+      item.tabIndex = item===tab ? 0 : -1;
+      item.setAttribute('aria-selected',String(item===tab));
+    });
+    root.querySelectorAll('[data-actor]').forEach(item=>item.classList.toggle('chosen', item.dataset.actor===role));
+    root.querySelectorAll('[data-route]').forEach(item=>item.classList.toggle('active', item.dataset.route===role));
+    panel.setAttribute('aria-labelledby',tab.id);
+    panel.querySelector('.case-order').textContent = '0' + (tabs.indexOf(tab)+1);
+    panel.querySelectorAll('dd').forEach((item,i)=>{
+      item.dataset.t = 'case_' + role + '_' + (i+1);
+      item.textContent = dict[item.dataset.t];
+    });
+    updateLink();
+  }
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>select(tab));
+    tab.addEventListener('keydown',event=>{
+      const next = event.key==='ArrowRight' ? (i+1)%tabs.length : event.key==='ArrowLeft' ? (i+tabs.length-1)%tabs.length : event.key==='Home' ? 0 : event.key==='End' ? tabs.length-1 : null;
+      if(next===null) return;
+      event.preventDefault();
+      select(tabs[next]);
+      tabs[next].focus();
+    });
+  });
+  root.querySelector('.case-tabs').hidden = false;
+  updateLink();
+  new MutationObserver(updateLink).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  const sticky = document.querySelector('.sticky-bar');
+  if(sticky && 'IntersectionObserver' in window){
+    const observer = new IntersectionObserver(entries=>{
+      sticky.classList.toggle('case-cta-visible',entries[0].isIntersecting);
+    }, {rootMargin:'-65px 0px 80px 0px'});
+    observer.observe(apply);
+  }
+})();
 
 /* ===== scroll reveal ===== */
 (function(){

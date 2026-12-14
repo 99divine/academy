@@ -596,22 +596,40 @@
 
   /* Coaching expertise and an accessible first session. */
   .hero-credentials{font-size:14px;line-height:1.8;color:var(--gold);margin-top:22px}
-  #diagnosis{scroll-margin-top:100px}
-  .diagnosis-preview{padding:32px;background:var(--bg-2);border:1px solid var(--gold);border-radius:12px;min-width:0}
+  /* Keep the introductory assessment usable at the actual panel width, including split-screen tablets. */
+  #diagnosis{scroll-margin-top:84px}
+  .diagnosis-preview{padding:clamp(18px,2.2vw,28px);background:var(--bg-2);border:1px solid var(--line);border-radius:12px;min-width:0;overflow-wrap:anywhere}
   .diagnosis-preview::before{display:none}
+  .diagnosis-preview:target{animation:none;opacity:1}
   .diag-label{font-size:14px;font-weight:700;color:var(--gold);margin-bottom:12px}
-  .diagnosis-preview h2{font-size:30px;line-height:1.45;margin-bottom:14px}
-  .diag-price{font-size:23px;font-weight:700;color:var(--ink);margin-bottom:10px}
-  .diag-scope{font-size:16px;color:var(--ink-dim);line-height:1.7}
-  .diagnosis-steps{list-style:none;margin:24px 0}
-  .diagnosis-steps li{display:grid;grid-template-columns:48px 1fr;gap:14px;border-top:1px solid var(--line);padding:16px 0}
-  .diag-duration{font-size:16px;font-weight:700;color:var(--gold)}
-  .diagnosis-steps h3{font-size:18px;margin-bottom:5px}
-  .diagnosis-steps p,.diag-result,.diag-credit-short{font-size:16px;line-height:1.75;color:var(--ink-dim)}
-  .diag-result{color:var(--ink)}
-  .diagnosis-actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
-  .diagnosis-actions .btn{flex:1;min-width:180px;text-align:center;justify-content:center;font-size:16px;white-space:normal;padding:14px 12px}
-  .diag-credit-short{padding-top:16px;border-top:1px solid var(--line)}
+  .diagnosis-preview h2{font-size:20px;font-size:clamp(20px,3vw - 4px,30px);line-height:1.35;margin:0 0 12px;letter-spacing:-.025em;text-wrap:balance}
+  .diag-price{font-weight:700;font-size:18px;line-height:1.5;color:var(--gold-bright)}
+  .diag-intro{font-size:15px;color:var(--ink-dim);line-height:1.75;margin-top:10px}
+  .diagnosis-steps{list-style:none;margin:20px 0;border-bottom:1px solid var(--line)}
+  .diagnosis-steps li{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:10px;border-top:1px solid var(--line);padding:12px 0}
+  .diag-duration{font:600 27px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+  .diag-duration small{margin-left:6px;color:var(--gold-bright);font-size:13px;letter-spacing:.06em}
+  .diagnosis-steps h3{font-size:16px;font-weight:700;line-height:1.45;letter-spacing:0}
+  .diag-result{font-size:16px;line-height:1.75;color:var(--ink)}
+  .diagnosis-actions{display:grid;gap:14px}
+  .diagnosis-actions .btn{width:100%;min-height:50px;justify-content:space-between;gap:6px;line-height:1.45;padding:13px 12px;white-space:normal;letter-spacing:0;border-radius:5px}
+  .diagnosis-actions .btn-ghost{border-color:var(--gold)}
+  .diagnosis-actions .btn::after{content:"";flex:0 0 14px;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) right top/10px 1.5px no-repeat,linear-gradient(currentColor,currentColor) right top/1.5px 10px no-repeat,linear-gradient(135deg,transparent 45%,currentColor 46% 54%,transparent 55%)}
+  .diag-unit{margin-top:5px;color:var(--ink-dim);font-size:14px;line-height:1.5}
+  .diagnosis-preview .signup-note{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--ink);line-height:1.65}
+  .diag-credit-short{margin-top:8px;font-size:14px;line-height:1.65;color:var(--ink-dim)}
+  :lang(ko).diagnosis-preview{word-break:keep-all}
+  @media(max-width:820px){.diagnosis-preview h2{font-size:18px;font-size:clamp(18px,7vw - 4.76px,30px)}}
+  /* The three steps and two actions fit side by side from 416px of usable panel width. */
+  @media (min-width:484px) and (max-width:820px), (min-width:1100px){
+    .diagnosis-steps{display:grid;grid-template-columns:1fr 1.8fr 1.1fr;column-gap:16px;padding-bottom:20px}
+    .diagnosis-steps::before{content:"";grid-column:1/-1;height:5px;background:linear-gradient(to right,var(--gold-bright) 0 calc(16.667% - 2px),transparent calc(16.667% - 2px) calc(16.667% + 2px),var(--gold) calc(16.667% + 2px) calc(83.333% - 2px),transparent calc(83.333% - 2px) calc(83.333% + 2px),var(--gold-bright) calc(83.333% + 2px) 100%)}
+    .diagnosis-steps li{display:block;min-width:0;border:0;padding:13px 0 0}
+    .diag-duration{font-size:32px}
+    .diagnosis-steps h3{margin:8px 0 0;font-size:15px}
+    .diagnosis-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:540px){.diagnosis-preview{margin-left:-16px;margin-right:-16px;padding:17px}}
   .coach-intro{font-size:18px;line-height:1.8;color:var(--ink-dim);max-width:800px;margin:0 0 32px}
   .coach-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .coach-profile{display:flex;flex-direction:column;min-width:0;background:var(--bg-2);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;overflow:hidden}
@@ -667,10 +685,6 @@
     .diagnosis-offer{grid-template-columns:1fr;padding:22px}
     .diagnosis-offer-action{max-width:none}
     .diagnosis-credit{grid-column:auto}
-    .diagnosis-preview{padding:24px}
-    .diagnosis-preview h2{font-size:26px}
-    .diagnosis-actions{flex-direction:column}
-    .diagnosis-actions .btn{min-width:0}
   }
 
 
@@ -733,7 +747,6 @@
         <a class="btn btn-gold" href="#diagnosis" data-ga="cta_view_diagnosis" data-t="hero_apply">30分診断から始める</a>
         <a class="btn btn-ghost" href="#pricing" data-ga="cta_view_pricing" data-t="hero_price">料金を見る</a>
       </div>
-<p class="signup-note" data-t="signup_note">フォーム送信後48時間以内にご連絡します。お申し込み時の決済はありません。</p>
 <p class="hero-credentials" data-t="hero_credentials">現役OWCSコーチ GYOMIN / 99DIVINE代表・IGL経験のあるSupreme</p>
       <div class="pills">
         <span class="pill" data-t="pill_1">リプレイ分析</span>
@@ -742,8 +755,28 @@
         <span class="pill" data-t="pill_4"><b>JP / KR</b> 対応</span>
       </div>
     </div>
-    <div class="hero-media diagnosis-preview" id="diagnosis">
-<p class="diag-label" data-t="diag_eyebrow">初めての方へ</p><h2 data-t="diag_h">30分で、課題と次の一手を。</h2><p class="diag-price" data-t="diag_price">30分・5,000円（税込）</p><p class="diag-scope" data-t="diag_scope">個人は1名、チームは1チームの総額。各個人・各チームにつき初回1回限定です。</p><ol class="diagnosis-steps"><li><span class="diag-duration" data-t="diag_minutes5">5分</span><div><h3 data-t="diag_step1_h">目標を確認</h3><p data-t="diag_step1_p">相談したいことと、目指す状態を共有。</p></div></li><li><span class="diag-duration" data-t="diag_minutes20">20分</span><div><h3 data-t="diag_step2_h">重要な課題を診断</h3><p data-t="diag_step2_p">リプレイ、または目標・練習の方向性から、優先する課題を確認。</p></div></li><li><span class="diag-duration" data-t="diag_minutes5">5分</span><div><h3 data-t="diag_step3_h">次の行動を整理</h3><p data-t="diag_step3_p">次の練習で取り組むことを明確にします。</p></div></li></ol><p class="diag-result" data-t="diag_result">診断で整理するのは、優先する課題・その理由・次の練習で試すこと。診断だけの受講も歓迎です。</p><div class="diagnosis-actions"><a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSd738PNvQuBUKwyvN-IblDNBwb-klqbaFOfXgGxkTiOFucQGQ/viewform" target="_blank" rel="noopener" data-ga="cta_signup_diag_personal_hero" data-plan="diagnosis-personal" data-t="diag_personal_cta">個人診断を申し込む</a><a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSd738PNvQuBUKwyvN-IblDNBwb-klqbaFOfXgGxkTiOFucQGQ/viewform" target="_blank" rel="noopener" data-ga="cta_signup_diag_team_hero" data-plan="diagnosis-team" data-t="diag_team_cta">チーム診断を申し込む</a></div><p class="diag-credit-short" data-t="diag_credit_short">診断後30日以内に対象プランへ進むと、診断料5,000円をプラン料金から差し引きます。</p></div>
+    <div class="hero-media diagnosis-preview" id="diagnosis" role="region" aria-labelledby="diagnosis-title">
+      <h2 id="diagnosis-title" data-t="diag_h">30分で、課題と次の一手を。</h2>
+      <p class="diag-price" data-t="diag_badge">初回限定　5,000円（税込）</p>
+      <p class="diag-intro" data-t="diag_intro">リプレイがなくても、目標や練習方法を相談できます。診断だけの受講も歓迎です。</p>
+      <ol class="diagnosis-steps">
+        <li><span class="diag-duration" lang="en">05<small>MIN</small></span><h3 data-t="diag_goal_short">目標の確認</h3></li>
+        <li><span class="diag-duration" lang="en">20<small>MIN</small></span><h3 data-t="diag_focus_short">優先する課題を診断</h3></li>
+        <li><span class="diag-duration" lang="en">05<small>MIN</small></span><h3 data-t="diag_next_short">次の練習を整理</h3></li>
+      </ol>
+      <div class="diagnosis-actions">
+        <div>
+          <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSd738PNvQuBUKwyvN-IblDNBwb-klqbaFOfXgGxkTiOFucQGQ/viewform" target="_blank" rel="noopener" data-ga="cta_signup_diag_personal_hero" data-plan="diagnosis-personal" data-t="diag_personal_cta">個人診断を申し込む</a>
+          <p class="diag-unit" data-t="diag_personal_unit">1名分・お一人様1回限り</p>
+        </div>
+        <div>
+          <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSd738PNvQuBUKwyvN-IblDNBwb-klqbaFOfXgGxkTiOFucQGQ/viewform" target="_blank" rel="noopener" data-ga="cta_signup_diag_team_hero" data-plan="diagnosis-team" data-t="diag_team_cta">チーム診断を申し込む</a>
+          <p class="diag-unit" data-t="diag_team_unit">チーム全員分・1チーム1回限り</p>
+        </div>
+      </div>
+      <p class="signup-note" data-t="signup_note">フォーム送信後48時間以内にご連絡します。お申し込み時の決済はありません。</p>
+      <p class="diag-credit-short" data-t="diag_credit_short">診断後30日以内に対象プランへ進むと、診断料5,000円をプラン料金から差し引きます。</p>
+    </div>
   </div>
 </section>
 
@@ -1417,6 +1450,13 @@ const I18N = {
     "coach_help_cta": "スタッフに相談して選ぶ",
     "diag_eyebrow": "初めての方へ",
     "diag_h": "30分で、課題と次の一手を。",
+    "diag_badge": "初回限定　5,000円（税込）",
+    "diag_intro": "リプレイがなくても、目標や練習方法を相談できます。診断だけの受講も歓迎です。",
+    "diag_goal_short": "目標の確認",
+    "diag_focus_short": "優先する課題を診断",
+    "diag_next_short": "次の練習を整理",
+    "diag_personal_unit": "1名分・お一人様1回限り",
+    "diag_team_unit": "チーム全員分・1チーム1回限り",
     "diag_price": "30分・5,000円（税込）",
     "diag_scope": "個人は1名、チームは1チームの総額。各個人・各チームにつき初回1回限定です。",
     "diag_step1_h": "目標を確認",
@@ -1755,7 +1795,14 @@ const I18N = {
     "coach_help": "코치 선택이 고민된다면, 고민과 목표를 알려주세요. 스태프가 맞는 담당 코치를 안내합니다. 담당 코치와 일정은 조율 후 확정됩니다.",
     "coach_help_cta": "스태프와 상담해서 선택하기",
     "diag_eyebrow": "처음이신 분께",
-    "diag_h": "30분으로, 과제와 다음 행동을.",
+    "diag_h": "30분 진단으로 다음 연습 정하기",
+    "diag_badge": "첫 진단 5,000엔 (세금 포함)",
+    "diag_intro": "리플레이 없이도 목표와 연습 방법을 상담할 수 있습니다. 진단만 받아도 됩니다.",
+    "diag_goal_short": "목표 확인",
+    "diag_focus_short": "핵심 과제 진단",
+    "diag_next_short": "다음 연습 정리",
+    "diag_personal_unit": "개인 1명 기준 · 첫 1회 한정",
+    "diag_team_unit": "팀 전체 금액 · 첫 1회 한정",
     "diag_price": "30분 · 5,000엔 (세금 포함)",
     "diag_scope": "개인은 1인, 팀은 1팀 기준 총액입니다. 개인·팀 각각 최초 1회만 이용할 수 있습니다.",
     "diag_step1_h": "목표 확인",

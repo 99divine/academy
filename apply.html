@@ -233,6 +233,40 @@ label,fieldset{margin-top:15px}
 'use strict';
 const $ = id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
+// Record each milestone at most once per form view. Never read or forward answers.
+const measured=new Set();
+let report=()=>{};
+function startMeasurement(){
+  if (params.has('qa') || params.has('check') || navigator.globalPrivacyControl ||
+      navigator.doNotTrack==='1' || document.prerendering) return;
+  try{
+    const stream='G-YS0NTWLRCX';
+    const page='https://academy.99divine.net/apply.html';
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){window.dataLayer.push(arguments)}
+    gtag('js',new Date());
+    gtag('config',stream,{
+      page_location:page, page_referrer:'', page_title:'Academy application',
+      allow_google_signals:false, allow_ad_personalization_signals:false,
+      allow_enhanced_conversions:false, send_page_view:true
+    });
+    const tag=document.createElement('script');
+    tag.async=true;
+    tag.src='https://www.googletagmanager.com/gtag/js?id='+stream;
+    document.head.appendChild(tag);
+    report=stage=>{
+      try{
+        if(measured.has(stage))return;
+        measured.add(stage);
+        gtag('event','academy_apply_'+stage,{
+          send_to:stream, page_location:page, page_referrer:'',
+          page_title:'Academy application'
+        });
+      }catch(_){/* Analytics must never block an application. */}
+    };
+    report('open');
+  }catch(_){/* Blocking analytics leaves the form fully usable. */}
+}
 const index=(key,max,fallback)=>/^\d$/.test(params.get(key)) && +params.get(key)<=max ? +params.get(key):fallback;
 const prices=['5,000','5,000','11,000','39,800','109,400','33,000','115,000','210,000','28,000'];
 const choices={
@@ -382,6 +416,8 @@ $('change').onclick=()=>{
 };
 $('consult').onclick=()=>{$('time').value=text('相談希望','협의 희망');validate()};
 $('entry').oninput=validate;
+$('entry').addEventListener('input',()=>report('start'));
+$('consult').addEventListener('click',()=>report('start'));
 $('entry').noValidate=true;
 let reviewed=null;
 $('entry').onsubmit=e=>{
@@ -394,6 +430,8 @@ $('entry').onsubmit=e=>{
   showReview(reviewed);
   $('feedback').hidden=true;
   step('review');
+  report('start');
+  report('review');
 };
 $('back').onclick=()=>{if(!busy&&!submitted)step('entry')};
 $('review').onsubmit=async e=>{
@@ -412,12 +450,14 @@ $('review').onsubmit=async e=>{
     const result=await window.submitApplication(data);
     if(!result||result.ok!==true)throw new Error('unconfirmed');
     submitted=true;
+    report('complete');
     reviewed=null;
     $('results').textContent='';
     $('entry').reset();$('review').reset();
     $('plan').value=String(data.plan);$('coach').value=String(data.coach);
     step('success');
   }catch(error){
+    if(!submitted)report('error');
     $('feedback').hidden=false;
     $('fallback').hidden=false;
     set('feedback',text('受付を確認できませんでした。入力内容はこの画面に残っています。重複を避けるため、再送前に 9nd.academy@gmail.com へ受付状況をご確認ください。','접수를 확인하지 못했습니다. 입력 내용은 이 화면에 남아 있습니다. 중복 신청을 막기 위해 다시 제출하기 전에 9nd.academy@gmail.com 으로 접수 여부를 확인해주세요.'));
@@ -429,6 +469,8 @@ $('review').onsubmit=async e=>{
 };
 $('start').hidden=true;
 $('application').hidden=false;
+if(document.prerendering)document.addEventListener('prerenderingchange',startMeasurement,{once:true});
+else startMeasurement();
 })();
 </script>
 </body>

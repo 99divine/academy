@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  if (params.get('apply') !== '1') return;
+  const p = params.get('plan'), c = params.get('coach');
+  const plan = /^[0-8]$/.test(p) ? p : '0';
+  const coach = /^[0-2]$/.test(c) ? c : '2';
+  const lang = params.get('lang') === 'ko' ? 'ko' : 'ja';
+  location.replace('apply.html?plan=' + plan + '&coach=' + coach + '&lang=' + lang);
+})();
+</script>
 <!-- Google tag (gtag.js) — GA4 Divine_Academy (G-YS0NTWLRCX) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YS0NTWLRCX"></script>
 <script>
@@ -1985,5 +1996,6 @@ initLang();
   }, true);
 })();
 </script>
+<script src="academy-entry.js"></script>
 </body>
 </html>
